@@ -66,13 +66,16 @@ const App = () => {
       },
     };
 
-    iteratorTimeout(uiIterator, 0.5, 50);
+    iteratorTimeout(uiIterator, passwordLength * 0.1, 50);
 
+    // this is incorrect on so many levels one cannot comprehend the jankiness of this approach
+    // this should be replaced with a Promise
     setTimeout(() => {
       setIsGenerating(false);
-    }, 600); // Slightly longer than the iterator timeout
+    }, passwordLength * 100 + 100); // Slightly longer than the iterator timeout
   };
 
+  // event must remain in the handle function https://mui.com/material-ui/react-slider/
   const handleLengthChange = (e, newValue) => {
     if (isGenerating) return;
     setPasswordLength(newValue);
@@ -118,7 +121,7 @@ const App = () => {
                 fullWidth
                 label="Generated Password"
                 value={password}
-                InputProps={{
+                input={{
                   readOnly: true,
                 }}
                 variant="outlined"
